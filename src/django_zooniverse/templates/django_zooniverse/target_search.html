@@ -1,0 +1,17 @@
+<form method="get" action="{% url 'zooniverse:zooniversetarget_list' %}">
+    {% if filtered_subject_set %}<input type="hidden" name="subject_set" value="{{filtered_subject_set.pk}}">{% endif %}
+    {{ target_lookup_form }} <input type="submit" value="Lookup">
+</form>
+
+<form method="get" action="{% url 'zooniverse:zooniversetarget_list' %}">
+    {% if filtered_subject_set %}
+    <input type="hidden" name="subject_set" value="{{filtered_subject_set.pk}}">
+    {% endif %}
+    {% if search %}<input type="hidden" name="search" value="{{search}}">{% endif %}
+    {% if annotated %}
+    <input type="submit" value="View all">
+    {% else %}
+    <input type="hidden" name="annotated" value="True">
+    <input type="submit" value="Annotated Only">
+    {% endif %}
+</form>

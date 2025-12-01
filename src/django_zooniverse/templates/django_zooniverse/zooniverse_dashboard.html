@@ -1,0 +1,38 @@
+{% extends "tom_common/base.html" %}
+
+{% block content %}
+<h1>Zooniverse Dashboard</h1>
+
+{% include "zooniverse/target_search.html" %}
+
+<div>
+    <p><a href="{% url 'zooniverse:zooniverse_create_subject_set' %}">Create Subject Set</a></p>
+
+    <h2>Active Subject Sets</h2>
+    <ul>
+        {% for subject_set in active_subject_sets %}
+        <li>
+            <h3>{{ subject_set}}</h3>
+            <p>{{ subject_set.active_subjects.count }} active subjects / {{subject_set.retired_subjects.count }} retired
+                subjects / <a href="{% url 'zooniverse:zooniversetarget_list' %}?subject_set={{subject_set.pk}}">View
+                    Targets</a></p>
+            <p>{% if subject_set.classification_count_histogram %}
+                <img src="{{subject_set.classification_count_histogram.url}}" style="width: 30%;">
+                {% endif %}
+            </p>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Inactive Subject Sets</h2>
+    <ul>
+        {% for subject_set in inactive_subject_sets %}
+        <li>{{ subject_set }} &middot; <a
+                href="{% url 'zooniverse:zooniversetarget_list' %}?subject_set={{subject_set.pk}}">View
+                Targets</a></li>
+        {% endfor %}
+    </ul>
+</div>
+
+<a href="{% url 'zooniverse:zooniversetarget_list' %}">View All Targets</a>
+{% endblock %}

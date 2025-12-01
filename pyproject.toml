@@ -1,0 +1,29 @@
+[project]
+name = "django-zooniverse"
+version = "0.1.0"
+description = "A Django app for managing Zooniverse projects."
+authors = [
+    {name = "Adam McMaster",email = "me@adam-mcmaster.com"}
+]
+license = {text = "BSD"}
+readme = "README.md"
+requires-python = ">3.12,<4.0"
+dependencies = [
+    "django (>=4.2)",
+    "panoptes-client (>=1.7.1,<2.0.0)",
+    "matplotlib (>=3.10.7,<4.0.0)",
+    "astropy (>=7.2.0,<8.0.0)",
+    "seaborn (>=0.13.2,<0.14.0)",
+    "django-tasks (>=0.9.0,<0.10.0)",
+    "lightkurve (>=2.5.1,<3.0.0)"
+]
+
+[tool.poetry]
+exclude = [ "dev", ".venv" ]
+
+[tool.poetry.group.dev.dependencies]
+python-dotenv = "^1.2.1"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

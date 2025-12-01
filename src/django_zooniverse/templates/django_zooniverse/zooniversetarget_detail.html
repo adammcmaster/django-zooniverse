@@ -1,0 +1,31 @@
+{% extends "tom_common/base.html" %}
+
+{% block content %}
+<h1>Zooniverse Target Detail</h1>
+
+<div>
+    <h2>{{ object.identifier }}</h2>
+    <ul>
+        <li><strong>Survey:</strong> {{ object.survey }}</li>
+        <li><strong>Created:</strong> {{ object.created }}</li>
+        <li><strong>Updated:</strong> {{ object.updated }}</li>
+        <li><strong>Total classifications:</strong> {{ object.classifications.count }}</li>
+        {% if object.ra and object.dec %}<li><strong>External links:</strong> <a
+                href="{{ object.simbad_url }}">Simbad</a></li>{% endif %}
+    </ul>
+    {% if object.lightcurve_image %}
+    <div><img src="{{object.lightcurve_image.url}}" style="width: 100%;"></div>
+    {% endif %}
+    <h3>Subjects</h3>
+    <ul>
+        {% for subject in object.zooniversesubject_set.all %}
+        <li>{{ subject.subject_id }}&nbsp;&middot; {{ subject.annotation_count }} annotations (<a
+                href="{{ subject.talk_url }}">Zooniverse Talk</a>)</li>
+        {% empty %}
+        <li>No subjects found.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<a href="{% url 'zooniverse:zooniversetarget_list' %}">Back to list</a>
+{% endblock %}
