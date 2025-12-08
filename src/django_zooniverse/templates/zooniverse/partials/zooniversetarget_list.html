@@ -1,9 +1,6 @@
-{% extends "tom_common/base.html" %}
-
-{% block content %}
 <h1>Zooniverse Target List</h1>
 
-{% include "zooniverse/target_search.html" %}
+{% include "zooniverse/partials/target_search.html" %}
 
 {% if filtered_subject_set %}<p>Filtered to subject set {{ filtered_subject_set }}{% endif %}</p>
 
@@ -40,4 +37,3 @@
         {% endif %}
     </span>
 </div>
-{% endblock %}

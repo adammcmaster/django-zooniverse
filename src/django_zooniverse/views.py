@@ -14,6 +14,13 @@ from django_zooniverse.models import (
     PendingSubjectSet,
 )
 
+try:
+    import tom_base
+
+    TEMPLATE_BASE = "tom_base"
+except ImportError:
+    TEMPLATE_BASE = "internal_base"
+
 
 class PendingSubjectSetCreateView(CreateView):
     model = PendingSubjectSet
@@ -22,7 +29,7 @@ class PendingSubjectSetCreateView(CreateView):
 
 
 class ZooniverseDashboardView(LoginRequiredMixin, TemplateView):
-    template_name = "zooniverse/zooniverse_dashboard.html"
+    template_name = f"zooniverse/{TEMPLATE_BASE}/zooniverse_dashboard.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

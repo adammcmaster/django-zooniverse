@@ -1,9 +1,6 @@
-{% extends "tom_common/base.html" %}
-
-{% block content %}
 <h1>Zooniverse Dashboard</h1>
 
-{% include "zooniverse/target_search.html" %}
+{% include "zooniverse/partials/target_search.html" %}
 
 <div>
     <p><a href="{% url 'zooniverse:zooniverse_create_subject_set' %}">Create Subject Set</a></p>
@@ -35,4 +32,3 @@
 </div>
 
 <a href="{% url 'zooniverse:zooniversetarget_list' %}">View All Targets</a>
-{% endblock %}
